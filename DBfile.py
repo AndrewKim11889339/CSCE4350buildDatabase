@@ -1,4 +1,5 @@
-
+#ak2555 Andrew Kim
+# Everything when it comes to actually involving the file data.db will go here
 import os
 import json
 

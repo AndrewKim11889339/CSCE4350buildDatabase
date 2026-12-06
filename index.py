@@ -1,5 +1,5 @@
 #ak2555 Andrew Kim
-#Create Index to use as 2d array
+#Create Index to use as the structure for the database
 class Index:
     def __init__(self):
         self.data = []
