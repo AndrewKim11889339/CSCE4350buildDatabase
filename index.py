@@ -73,5 +73,6 @@ class Index:
                     filtered_keys.append(k)
             keys = filtered_keys
             
-        # Return after every check
+        # Return after every check and sort by alphabetical
+        keys.sort()
         return keys

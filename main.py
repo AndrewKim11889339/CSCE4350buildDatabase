@@ -104,12 +104,29 @@ def main():
             continue
         
         #Transactions -------------------------------------------------
-        elif parts[0] == "BEGIN" and len(parts) == 2:
-            pass
-        elif parts[0] == "COMMIT" and len(parts) == 2:
-            pass
-        elif parts[0] == "ABORT" and len(parts) == 2:
-            pass
+        #BEGIN FUNCTION
+        elif parts[0] == "BEGIN" and len(parts) == 1:
+            if db.begin():
+                print("OK")
+            else:
+                print("ERROR")
+            continue
+        
+        #COMMIT FUNCTION
+        elif parts[0] == "COMMIT" and len(parts) == 1:
+            if db.commit():
+                print("OK",)
+            else:
+                print("ERROR")
+            continue
+        
+        #ABORT FUNCTION
+        elif parts[0] == "ABORT" and len(parts) == 1:
+            if db.abort():
+                print("OK")
+            else:
+                print("ERROR")
+            continue
         
         #Hashes -------------------------------------------------
         elif parts[0] == "HSET" and len(parts) == 2:
