@@ -10,7 +10,7 @@ class Database:
     
     #allows for the CLI to remember what's already on the file as soon as it starts
     def loadfile(self):
-        records = self.DBFile.load()
+        records = self.dbfile.load()
         for r in records:
             command = r[0]
             if command == "SET":

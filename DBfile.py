@@ -25,7 +25,7 @@ class DBFile:
         if not os.path.exists(self.filename):
             return records
         #reads file and puts all records into a list and returns
-        with open(self.filename, "a", encoding="utf-8") as file:
+        with open(self.filename, "r", encoding="utf-8") as file:
             for line in file:
                 if not line.endswith("\n"):
                     break

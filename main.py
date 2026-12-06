@@ -23,15 +23,15 @@ def main():
         #Basic
         if parts[0] == "SET" and len(parts) == 3:
             db.set(parts[1], parts[2])
-            print("SET command with " + parts[1] + " and " + parts[2])
+            print("OK")
             continue
         
         elif parts[0] == "GET" and len(parts) == 2:
             check = db.get(parts[1])
             if check == None:
-                print("GET command got NULL")
+                pass
             else:
-                print("GET command gives " + check)
+                print(check)
             continue
         
         elif parts[0] == "EXIT" and len(parts) == 1:
@@ -39,59 +39,59 @@ def main():
         
         #Deletion & Existence
         elif parts[0] == "DEL" and len(parts) == 2:
-            continue
+            pass
         elif parts[0] == "EXISTS" and len(parts) == 2:
-            continue
+            pass
         
         #Multi-ops
         elif parts[0] == "MSET" and len(parts) == 2:
-            continue
+            pass
         elif parts[0] == "MGET" and len(parts) == 2:
-            continue
+            pass
         
         #Expiration
         elif parts[0] == "EXPIRE" and len(parts) == 2:
-            continue
+            pass
         elif parts[0] == "TTL" and len(parts) == 2:
-            continue
+            pass
         
         #Range queries
         elif parts[0] == "RANGE" and len(parts) == 2:
-            continue
+            pass
         
         #Transactions
         elif parts[0] == "BEGIN" and len(parts) == 2:
-            continue
+            pass
         elif parts[0] == "COMMIT" and len(parts) == 2:
-            continue
+            pass
         elif parts[0] == "ABORT" and len(parts) == 2:
-            continue
+            pass
         
         #Hashes
         elif parts[0] == "HSET" and len(parts) == 2:
-            continue
+            pass
         elif parts[0] == "HGET" and len(parts) == 2:
-            continue
+            pass
         elif parts[0] == "HGETALL" and len(parts) == 2:
-            continue
+            pass
         
         #Lists
         elif parts[0] == "LPUSH" and len(parts) == 2:
-            continue
+            pass
         elif parts[0] == "RPUSH" and len(parts) == 2:
-            continue
+            pass
         elif parts[0] == "LRANGE" and len(parts) == 2:
-            continue
+            pass
         
         #Counters
         elif parts[0] == "INCR" and len(parts) == 2:
-            continue
+            pass
         elif parts[0] == "DECR" and len(parts) == 2:
-            continue
+            pass
         
         #Management
         elif parts[0] == "FLUSHDB" and len(parts) == 2:
-            continue
+            pass
         
         #Error
         else:
