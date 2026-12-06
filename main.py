@@ -94,8 +94,14 @@ def main():
             continue
         
         #Range queries -------------------------------------------------
-        elif parts[0] == "RANGE" and len(parts) == 2:
-            pass
+        #RANGE FUNCTION
+        elif parts[0] == "RANGE" and len(parts) == 3:
+            # only print the stuff thats in range and then print END
+            keys = db.range(parts[1], parts[2])
+            for k in keys:
+                print(k)
+            print("END")
+            continue
         
         #Transactions -------------------------------------------------
         elif parts[0] == "BEGIN" and len(parts) == 2:

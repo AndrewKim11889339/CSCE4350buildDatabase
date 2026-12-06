@@ -117,3 +117,15 @@ class Database:
         # Calculate the remaining time in seconds and round up and return
         remaining = expiration - time.time()
         return max(0, math.ceil(remaining))
+    
+        
+    # get all keys that match the range requirements
+    def range(self, start, end):
+        # check all the keys and only give the ones that match
+        keys = self.index.range(start, end)
+        results = []
+        for key in keys:
+            #check for expiration too
+            if not self.is_expired(key):
+                results.append(key)
+        return results
