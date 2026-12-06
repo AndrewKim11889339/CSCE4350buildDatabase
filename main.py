@@ -1,25 +1,92 @@
 #ak2555 Andrew Kim
-from index import Index
+from database import Database
 
-#testing what we have
-index = Index()
 
-name1 = input("Enter name: ")
-index.set("name", name1)
-print(index.get("name"))  
-
-while True:
-    try:
-        age1 = int(input("Enter age:"))
-        index.set("age", age1)
-        print(index.get("age")) 
-        break
-    except TypeError:
-        print("not int")
-        continue
-
-name2 = input("Enter name: ")
-index.set("name", name2)
-print(index.get("name"))  
-
-print(index.data)
+def main():
+    #create database
+    db = Database()
+    while True:
+        try:
+            #read entire command
+            line = input().strip()
+        except EOFError:
+            break 
+        
+        # if no command because stripped
+        if line == "":
+            continue
+        
+        # split into different parts 
+        parts = line.split()
+        
+        
+        #Basic
+        if parts[0] == "SET" and len(parts) == 3:
+            continue
+        elif parts[0] == "GET" and len(parts) == 2:
+            continue
+        elif parts[0] == "EXIT" and len(parts) == 1:
+            continue
+        
+        #Deletion & Existence
+        elif parts[0] == "DEL" and len(parts) == 2:
+            continue
+        elif parts[0] == "EXISTS" and len(parts) == 2:
+            continue
+        
+        #Multi-ops
+        elif parts[0] == "MSET" and len(parts) == 2:
+            continue
+        elif parts[0] == "MGET" and len(parts) == 2:
+            continue
+        
+        #Expiration
+        elif parts[0] == "EXPIRE" and len(parts) == 2:
+            continue
+        elif parts[0] == "TTL" and len(parts) == 2:
+            continue
+        
+        #Range queries
+        elif parts[0] == "RANGE" and len(parts) == 2:
+            continue
+        
+        #Transactions
+        elif parts[0] == "BEGIN" and len(parts) == 2:
+            continue
+        elif parts[0] == "COMMIT" and len(parts) == 2:
+            continue
+        elif parts[0] == "ABORT" and len(parts) == 2:
+            continue
+        
+        #Hashes
+        elif parts[0] == "HSET" and len(parts) == 2:
+            continue
+        elif parts[0] == "HGET" and len(parts) == 2:
+            continue
+        elif parts[0] == "HGETALL" and len(parts) == 2:
+            continue
+        
+        #Lists
+        elif parts[0] == "LPUSH" and len(parts) == 2:
+            continue
+        elif parts[0] == "RPUSH" and len(parts) == 2:
+            continue
+        elif parts[0] == "LRANGE" and len(parts) == 2:
+            continue
+        
+        #Counters
+        elif parts[0] == "INCR" and len(parts) == 2:
+            continue
+        elif parts[0] == "DECR" and len(parts) == 2:
+            continue
+        
+        #Management
+        elif parts[0] == "FLUSHDB" and len(parts) == 2:
+            continue
+        
+        #Error
+        else:
+            continue
+        
+if __name__ == "__main__":
+    main()
