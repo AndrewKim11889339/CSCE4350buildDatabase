@@ -44,3 +44,18 @@ class Database:
     # check if key exists
     def exists(self, key):
         return self.index.exists(key)
+
+    # SET command but multiple times
+    def mset(self, pairs):
+        for i in range(0, len(pairs), 2): # skip every 2 to get the right pairs
+            key = pairs[i]
+            value = pairs[i + 1]
+            self.set(key, value)
+    
+    # GET command but multiple times and return a list of all the values only
+    def mget(self, keys):
+        values = []
+        for key in keys:
+            value = self.get(key)
+            values.append(value)
+        return values

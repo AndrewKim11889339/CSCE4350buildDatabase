@@ -52,13 +52,27 @@ def main():
         #EXISTS Function
         elif parts[0] == "EXISTS" and len(parts) == 2:
             print(db.exists(parts[1]))
-            pass
+            continue
         
         #Multi-ops -------------------------------------------------
-        elif parts[0] == "MSET" and len(parts) == 2:
-            pass
-        elif parts[0] == "MGET" and len(parts) == 2:
-            pass
+        # so there should be either 3 or 5 or 7 or in that order so 1 + 2x = length
+        # should also be key value pairs
+        # MSET Function
+        elif parts[0] == "MSET" and len(parts) >= 3 and len(parts) %2 == 1:
+            db.mset(parts[1:]) 
+            print("OK")
+            continue
+        
+        # MGET Function
+        # everything must be keys other than the first statement
+        elif parts[0] == "MGET" and len(parts) >= 2:
+            values = db.mget(parts[1:])
+            for v in values:
+                if v is None:
+                    print()
+                else:
+                    print(v)
+            continue
         
         #Expiration -------------------------------------------------
         elif parts[0] == "EXPIRE" and len(parts) == 2:
