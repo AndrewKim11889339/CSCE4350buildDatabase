@@ -128,7 +128,7 @@ def main():
                 print("ERROR")
             continue
         
-        #Hashes -------------------------------------------------
+        #Hashes ------------------------------------------------- UNFINISHED
         elif parts[0] == "HSET" and len(parts) == 2:
             pass
         elif parts[0] == "HGET" and len(parts) == 2:
@@ -136,7 +136,7 @@ def main():
         elif parts[0] == "HGETALL" and len(parts) == 2:
             pass
         
-        #Lists -------------------------------------------------
+        #Lists -------------------------------------------------UNFINISHED
         elif parts[0] == "LPUSH" and len(parts) == 2:
             pass
         elif parts[0] == "RPUSH" and len(parts) == 2:
@@ -144,13 +144,13 @@ def main():
         elif parts[0] == "LRANGE" and len(parts) == 2:
             pass
         
-        #Counters -------------------------------------------------
+        #Counters -------------------------------------------------UNFINISHED
         elif parts[0] == "INCR" and len(parts) == 2:
             pass
         elif parts[0] == "DECR" and len(parts) == 2:
             pass
         
-        #Management -------------------------------------------------
+        #Management ------------------------------------------------- UNFINISHED
         elif parts[0] == "FLUSHDB" and len(parts) == 2:
             pass
         
