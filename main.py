@@ -22,11 +22,20 @@ def main():
         
         #Basic
         if parts[0] == "SET" and len(parts) == 3:
+            db.set(parts[1], parts[2])
+            print("SET command with " + parts[1] + " and " + parts[2])
             continue
+        
         elif parts[0] == "GET" and len(parts) == 2:
+            check = db.get(parts[1])
+            if check == None:
+                print("GET command got NULL")
+            else:
+                print("GET command gives " + check)
             continue
+        
         elif parts[0] == "EXIT" and len(parts) == 1:
-            continue
+            break
         
         #Deletion & Existence
         elif parts[0] == "DEL" and len(parts) == 2:
@@ -86,6 +95,7 @@ def main():
         
         #Error
         else:
+            print("Wrong Command")
             continue
         
 if __name__ == "__main__":
