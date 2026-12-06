@@ -95,7 +95,7 @@ def main():
         
         #Error
         else:
-            print("Wrong Command")
+            print("Wrong Command. \"EXIT\" to quit")
             continue
         
 if __name__ == "__main__":
